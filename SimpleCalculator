@@ -1,0 +1,105 @@
+package main;
+
+import java.util.Scanner;
+
+public class SimpleCalculator {
+    
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        
+        // Display welcome message
+        System.out.println("╔══════════════════════════════════════╗");
+        System.out.println("║          SIMPLE CALCULATOR           ║");
+        System.out.println("╚══════════════════════════════════════╝");
+        System.out.println();
+        
+        while (true) {
+            try {
+                // Get first number
+                System.out.print("Enter first number: ");
+                double num1 = scanner.nextDouble();
+                
+                // Display operation menu
+                System.out.println("\nSelect an operation:");
+                System.out.println("1. Addition (+)");
+                System.out.println("2. Subtraction (-)");
+                System.out.println("3. Multiplication (×)");
+                System.out.println("4. Division (÷)");
+                System.out.println("5. Exit");
+                System.out.print("Enter your choice (1-5): ");
+                
+                int choice = scanner.nextInt();
+                
+                // Exit condition
+                if (choice == 5) {
+                    System.out.println("\nThank you for using the calculator!");
+                    System.out.println("Vanakkam!");
+                    break;
+                }
+                
+                // Get second number for operations 1-4
+                if (choice >= 1 && choice <= 4) {
+                    System.out.print("Enter second number: ");
+                    double num2 = scanner.nextDouble();
+                    
+                    double result = 0;
+                    String operation = "";
+                    boolean validOperation = true;
+                    
+                    // Perform calculation using switch-case
+                    switch (choice) {
+                        case 1:
+                            result = num1 + num2;
+                            operation = num1 + " + " + num2;
+                            break;
+                            
+                        case 2:
+                            result = num1 - num2;
+                            operation = num1 + " - " + num2;
+                            break;
+                            
+                        case 3:
+                            result = num1 * num2;
+                            operation = num1 + " × " + num2;
+                            break;
+                            
+                        case 4:
+                            if (num2 != 0) {
+                                result = num1 / num2;
+                                operation = num1 + " ÷ " + num2;
+                            } else {
+                                System.out.println("Error: Division by zero is not allowed!");
+                                validOperation = false;
+                            }
+                            break;
+                            
+                        default:
+                            System.out.println("Invalid choice! Please select 1-5.");
+                            validOperation = false;
+                            break;
+                    }
+                    
+                    // Display result
+                    if (validOperation) {
+                        System.out.println("\n========================================");
+                        System.out.println("CALCULATION RESULT");
+                        System.out.println("========================================");
+                        System.out.printf("   %s = %.2f%n", operation, result);
+                        System.out.println("========================================");
+                    }
+                } else {
+                    System.out.println("Invalid choice! Please select 1-5.");
+                }
+                
+                System.out.println();
+                
+            } catch (Exception e) {
+                System.out.println("Invalid input! Please enter valid numbers.");
+                scanner.nextLine(); // Clear invalid input
+                System.out.println();
+            }
+        }
+        
+        scanner.close();
+    }
+}
